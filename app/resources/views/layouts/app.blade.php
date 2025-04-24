@@ -22,30 +22,17 @@
             width: 8px;
         }
         ::-webkit-scrollbar-thumb {
-            background:     #3B82F6;
+            background: #3B82F6;
             border-radius: 4px;
         }
     </style>
 </head>
 <body class="font-sans antialiased bg-gray-50">
 <div class="min-h-screen flex flex-col">
-    <!-- Header with Logo Component -->
+    <!-- Header -->
     <header class="bg-white shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-14 items-center">
-                <!-- Logo Component -->
-                <div class="flex-shrink-0 flex items-center space-x-2">
-                    <x-logo class="h-10 w-10" /> <!-- Resized logo to 40x40px -->
-                    <span class="text-lg font-semibold text-gray-800 hidden md:block">
-                        ReTech-Market
-                    </span>
-                </div>
-
-                <!-- Navigation -->
-                <div class="hidden sm:flex sm:items-center sm:ml-6">
-                    @include('layouts.navigation')
-                </div>
-            </div>
+        <div class="hidden sm:flex sm:items-center sm:ml-6">
+            @include('layouts.navigation')
         </div>
     </header>
 
@@ -59,7 +46,7 @@
             </div>
         @endisset
 
-        {{ $slot }}
+        @yield('content') {{-- ✅ This makes your @section('content') work --}}
     </main>
 
     <!-- Footer -->
