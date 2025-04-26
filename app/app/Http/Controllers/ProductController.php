@@ -150,4 +150,10 @@ class ProductController extends Controller
         $products = Product::where('user_id', $userId)->get();
         return view('products.my_listings', compact('products'));
     }
+    public function show($id)
+    {
+        $product = Product::findOrFail($id);
+        return view('products.show', compact('product'));
+    }
+
 }
