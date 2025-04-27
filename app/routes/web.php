@@ -30,6 +30,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Interested Items Routes
+    Route::get('/interested', [InterestedItemController::class, 'index'])->name('interested.index'); // <-- ADD THIS LINE
     Route::get('/interested-items', [InterestedItemController::class, 'index'])->name('interested-items.index');
     Route::post('/interested-items/{product}', [InterestedItemController::class, 'store'])->name('interested-items.store');
     Route::delete('/interested-items/{product}', [InterestedItemController::class, 'destroy'])->name('interested-items.destroy');
@@ -38,6 +39,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::put('/profile/whatsapp', [ProfileController::class, 'updateWhatsapp'])->name('profile.update-whatsapp');
 });
 
 require __DIR__.'/auth.php';
