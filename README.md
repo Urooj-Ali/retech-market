@@ -16,7 +16,7 @@ Trust-focused: User profiles + transparent listings.
 - **User accounts**: Sign up, login, edit profile  
 - **Listings**: Post devices (title, price, photo)  
 - **Interested button**: Save items to your profile  
-- **Contact sellers**: WhatsApp links on listings email link on view more details
+- **Contact sellers**: WhatsApp and listings email details on view more details
 - **Search/category** listings  
  
 ## 📋 User Flow
