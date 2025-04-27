@@ -5,12 +5,37 @@
         {{-- Welcome Message --}}
         <div class="text-center mb-8">
             <h1 class="text-3xl font-bold text-gray-800 mb-2">
-                {{ __('Welcome Back to ReTech Market') }}, {{ Auth::user()->name ?? 'Guest' }}!
+                {{ __('Welcome to ReTech Market') }}, {{ Auth::user()->name ?? 'Guest' }}!
             </h1>
             <p class="text-gray-600">Browse the coolest tech and resell your gear in a snap!</p>
         </div>
 
         {{-- Action Buttons --}}
+        <form action="{{ route('products.index') }}" method="GET" class="flex flex-wrap items-center gap-4 mb-6">
+            {{-- Search Input --}}
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by product title..."
+                value="{{ request('search') }}"
+                class="w-full sm:w-auto flex-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+
+            {{-- Category Dropdown --}}
+            <select name="category" onchange="this.form.submit()" class="w-full sm:w-[150px] px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">All Categories</option>
+                <option value="Smartwatch" {{ request('category') == 'Smartwatch' ? 'selected' : '' }}>Smartwatch</option>
+                <option value="Earbuds" {{ request('category') == 'Earbuds' ? 'selected' : '' }}>Earbuds</option>
+                <option value="Smartphone" {{ request('category') == 'Smartphone' ? 'selected' : '' }}>Smartphone</option>
+                {{-- Add more categories here if you have --}}
+            </select>
+
+            {{-- Search Button --}}
+            <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
+                Search
+            </button>
+        </form>
+
         <div class="flex justify-center space-x-4 mb-10">
             <a href="{{ route('products.create') }}"
                class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg shadow transition">
@@ -27,10 +52,19 @@
         {{-- Listings Section --}}
         <section class="mb-12">
             <h2 class="text-2xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">
-                Explore Listings from Other Users
+                @if(request('search') && request('category'))
+                    Showing results for "{{ request('search') }}" in "{{ request('category') }}" category
+                @elseif(request('search'))
+                    Showing results for "{{ request('search') }}"
+                @elseif(request('category'))
+                    Explore "{{ request('category') }}" Listings
+                @else
+                    Explore Listings from Other Users
+                @endif
             </h2>
 
-            @if($products->isEmpty())
+
+        @if($products->isEmpty())
                 <div class="text-center py-10">
                     <p class="text-gray-500 text-lg">No products available yet. Be the first to list something!</p>
                 </div>
