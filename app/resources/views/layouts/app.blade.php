@@ -29,8 +29,6 @@
             background: #3B82F6;
             border-radius: 4px;
         }
-
-
     </style>
 </head>
 

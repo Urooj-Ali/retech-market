@@ -57,4 +57,17 @@ class ProfileController extends Controller
 
         return Redirect::to('/');
     }
+    public function updateWhatsapp(Request $request)
+    {
+        $request->validate([
+            'whatsapp_number' => ['nullable', 'string', 'max:20'],
+        ]);
+
+        $user = auth()->user();
+        $user->whatsapp_number = $request->whatsapp_number;
+        $user->save();
+
+        return back()->with('status', 'whatsapp-updated');
+    }
+
 }
