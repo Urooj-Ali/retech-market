@@ -34,7 +34,7 @@
             {{-- Back Button --}}
             <div class="flex justify-start mt-6">
                 <a href="{{ url()->previous() }}"
-                   class="inline-block bg-blue-500 text-black font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-600 hover:text-black transition">
+                   class="inline-block bg-blue-500 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-600 hover:text-black transition">
                     Back
                 </a>
             </div>

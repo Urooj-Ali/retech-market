@@ -1,13 +1,14 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="container py-12">
-        <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
+    <div class="flex justify-center py-12">  <!-- Changed container to flex for centering -->
+        <div class="w-full max-w-xl mx-4 sm:mx-6 lg:mx-8">  <!-- Added horizontal margins -->
             <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-6">
                 List a New Product
             </h2>
 
             <div class="bg-white p-6 rounded shadow">
+                <!-- All your existing form content remains exactly the same -->
                 <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data">
                     @csrf
 
@@ -52,11 +53,16 @@
                     </div>
 
                     <div>
-                        <button type="submit"
-                                class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-                            Submit Product
-                        </button>
-                    </div>
+                        <div class="flex justify-between items-center mt-6">
+                            <button type="submit"
+                                    class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                                Submit Product
+                            </button>
+                            <a href="{{ url()->previous() }}"
+                               class="text-black hover:text-blue-800 hover:underline">
+                                Cancel
+                            </a>
+                        </div>
                 </form>
             </div>
         </div>
