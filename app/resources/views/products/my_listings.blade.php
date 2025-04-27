@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="container mx-auto px-4 py-6">
-        {{-- Centered "List New Product" button --}}
+
         <div class="flex justify-center mb-8">
             <a href="{{ route('products.create') }}"
                class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg shadow transition">
@@ -10,7 +10,7 @@
             </a>
         </div>
 
-        {{-- "My Listings" heading in original position --}}
+
         <div class="mb-8">
             <h2 class="text-2xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">
                 My Listings

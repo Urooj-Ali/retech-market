@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Product; // ✅ Don't forget this
+use App\Models\Product;
 
 class DashboardController extends Controller
 {

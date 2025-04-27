@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="flex justify-center py-12">  <!-- Changed container to flex for centering -->
-        <div class="w-full max-w-xl mx-4 sm:mx-6 lg:mx-8">  <!-- Added horizontal margins -->
+    <div class="flex justify-center py-12">
+        <div class="w-full max-w-xl mx-4 sm:mx-6 lg:mx-8">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-6">
                 List a New Product
             </h2>
 
             <div class="bg-white p-6 rounded shadow">
-                <!-- All your existing form content remains exactly the same -->
+
                 <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data">
                     @csrf
 

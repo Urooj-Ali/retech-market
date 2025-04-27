@@ -8,16 +8,16 @@ use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
-    // Show the form to create a new product
+
     public function create()
     {
-        return view('products.create');  // Ensure you have a 'create' view
+        return view('products.create');
     }
 
-    // Store a new product
+
     public function store(Request $request)
     {
-        // Validate the incoming request
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string',
@@ -53,22 +53,27 @@ class ProductController extends Controller
 
         // Redirect back with a success message
         return redirect()->route('products.myListings')->with('success', 'Your product has been listed successfully!');
-
     }
 
-    // Show all products
-    public function index()
+    // Show all products (WITH SEARCH FUNCTIONALITY)
+    public function index(Request $request)
     {
-        $userId = auth()->id(); // Get the ID of the logged-in user
+        $userId = auth()->id(); // Get logged-in user's ID
 
-        // Get products that do NOT belong to the logged-in user
-        $products = Product::where('user_id', '!=', $userId)->get();
+        $query = Product::where('user_id', '!=', $userId); // Only fetch products NOT created by the current user
 
-        return view('products.index', compact('products'));
+        if ($request->has('search') && $request->search != '') {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
+
+        $products = $query->latest()->get(); // Optionally sort newest first
+
+        return view('dashboard', compact('products'));
     }
 
-
-    // Show the form to edit a product
     // Show the form to edit a product
     public function edit($id)
     {
@@ -82,9 +87,7 @@ class ProductController extends Controller
         return view('products.edit', compact('product'));
     }
 
-
     // Update the product in the database
-    // Update a product
     public function update(Request $request, $id)
     {
         $product = Product::findOrFail($id);
@@ -125,9 +128,7 @@ class ProductController extends Controller
         return redirect()->route('products.myListings')->with('success', 'Product updated successfully!');
     }
 
-
     // Delete a product from the database
-    // Delete a product
     public function destroy($id)
     {
         $product = Product::findOrFail($id);
@@ -141,8 +142,6 @@ class ProductController extends Controller
         return redirect()->route('products.myListings')->with('error', 'You are not authorized to delete this product.');
     }
 
-
-
     // Show user's product listings
     public function myListings()
     {
@@ -150,10 +149,10 @@ class ProductController extends Controller
         $products = Product::where('user_id', $userId)->get();
         return view('products.my_listings', compact('products'));
     }
+
     public function show($id)
     {
         $product = Product::findOrFail($id);
         return view('products.show', compact('product'));
     }
-
 }

@@ -6,6 +6,11 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\InterestedItemController;
 
+use App\Http\Controllers\ContactController;
+Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
+
+Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+
 // Products Routes
 Route::resource('products', ProductController::class)->middleware('auth');
 Route::get('products/{id}/edit', [ProductController::class, 'edit'])->name('products.edit');
