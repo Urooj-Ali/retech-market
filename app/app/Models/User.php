@@ -45,4 +45,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function interestedProducts()
+    {
+        return $this->belongsToMany(Product::class, 'interested_items')
+            ->withTimestamps();
+    }
 }
