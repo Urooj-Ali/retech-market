@@ -34,7 +34,7 @@
                         {{-- Product Image --}}
                         <div class="h-48 bg-gray-100 overflow-hidden">
                             @if ($product->image)
-                                <img src="{{ asset('storage/' . $product->image) }}"
+                                <img src="{{ asset('storage/app/public/product_images' . $product->image) }}"
                                      alt="{{ $product->name }}"
                                      class="w-full h-full object-cover">
                             @else
